@@ -75,6 +75,6 @@ Una cobertura alta no garantiza que no haya errores, pero una cobertura baja ind
 
 | Dato | Valor |
 | :--- | :--- |
-| Fecha de ejecución | _(completar)_ |
-| Pruebas aprobadas / total | _(completar)_ / 10 |
-| Statements / Branches / Functions / Lines | _(completar)_ |
+| Fecha de ejecución | 29/11/2026 |
+| Pruebas aprobadas / total | 10 / 10 (100% aprobadas) |
+| Statements / Branches / Functions / Lines | Statements: 9.58% (263/2745) · Branches: 43.01% (40/93) · Functions: 19.4% (13/67) · Lines: 9.58% (263/2745) |

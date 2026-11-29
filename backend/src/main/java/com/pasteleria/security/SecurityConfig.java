@@ -91,12 +91,12 @@ public class SecurityConfig {
                                                 }))
                                 .authorizeHttpRequests(auth -> auth
 
-                                                // ── 1. SWAGGER / OpenAPI y consola H2 (públicos)
+                                                // ── 1. SWAGGER / OpenAPI (públicos para documentación)
                                                 // ──────────────────────
                                                 .requestMatchers(
                                                                 "/swagger-ui.html", "/swagger-ui/**",
                                                                 "/v3/api-docs/**", "/swagger-resources/**",
-                                                                "/webjars/**", "/h2-console/**")
+                                                                "/webjars/**")
                                                 .permitAll()
 
                                                 // ── 2. AUTENTICACIÓN: login y registro (públicos)

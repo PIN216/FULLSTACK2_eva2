@@ -35,8 +35,10 @@ describe('Suite de Pruebas Unitarias - Pastelería Mil Sabores (Vitest)', () => 
   const agregar = (producto, cantidad) => flushSync(() => ctx.addToCart(producto, cantidad));
 
   beforeEach(() => {
+    localStorage.clear();
     container = document.createElement('div');
-    document.body.appendChild(container);    ctx = null;
+    document.body.appendChild(container);
+    ctx = null;
   });
 
   afterEach(() => {
