@@ -29,8 +29,8 @@ import java.util.List;
  *
  * ROLES del sistema (normalizados, siempre en mayúsculas):
  * - ADMINISTRADOR : acceso total (CRUD catálogo, usuarios, órdenes)
- * - VENDEDOR : lectura de productos, categorías y órdenes (sin escritura)
- * - CLIENTE : puede leer catálogo y crear órdenes (checkout)
+ * - VENDEDOR : lectura de categorías y órdenes (sin escritura)
+ * - CLIENTE : puede leer categorías y crear órdenes (checkout)
  *
  * IMPORTANTE: El orden de las reglas de Spring Security es PRIORITARIO.
  * Las reglas más específicas deben ir antes que las más generales.
@@ -115,20 +115,13 @@ public class SecurityConfig {
                                                                 "/api/v1/usuarios/registro", "/api/usuarios/registro")
                                                 .permitAll()
 
-                                                // ── 3. CATÁLOGO DE PRODUCTOS: sólo lectura pública
-                                                // ────────────────────
-                                                .requestMatchers(HttpMethod.GET,
-                                                                "/api/v1/productos", "/api/v1/productos/**",
-                                                                "/api/productos", "/api/productos/**")
-                                                .permitAll()
-
-                                                // ── 4. CATEGORÍAS: sólo lectura pública ──────────────────────────────
+                                                // ── 3. CATEGORÍAS: sólo lectura pública ──────────────────────────────
                                                 .requestMatchers(HttpMethod.GET,
                                                                 "/api/v1/categorias", "/api/v1/categorias/**",
                                                                 "/api/categorias", "/api/categorias/**")
                                                 .permitAll()
 
-                                                // ── 5. ÓRDENES (POST): cualquier usuario autenticado o cliente
+                                                // ── 4. ÓRDENES (POST): cualquier usuario autenticado o cliente
                                                 // ─────────
                                                 // El frontend envía el token del cliente; si no hay token, se acepta
                                                 // igualmente para el flujo de checkout anónimo.
@@ -137,7 +130,7 @@ public class SecurityConfig {
                                                                 "/api/ordenes", "/api/ordenes/**")
                                                 .permitAll()
 
-                                                // ── 6. ÓRDENES (GET/PUT/DELETE): ADMINISTRADOR y VENDEDOR ────────────
+                                                // ── 5. ÓRDENES (GET/PUT/DELETE): ADMINISTRADOR y VENDEDOR ────────────
                                                 .requestMatchers(HttpMethod.GET,
                                                                 "/api/v1/ordenes", "/api/v1/ordenes/**",
                                                                 "/api/ordenes", "/api/ordenes/**")
@@ -153,8 +146,12 @@ public class SecurityConfig {
                                                                 "/api/ordenes", "/api/ordenes/**")
                                                 .hasRole("ADMINISTRADOR")
 
-                                                // ── 7. CATÁLOGO ESCRITURA (POST/PUT/DELETE): solo ADMINISTRADOR
-                                                // ───────
+                                                // ── 6. CATÁLOGO DE PRODUCTOS (GET/POST/PUT/DELETE): solo ADMINISTRADOR
+                                                .requestMatchers(HttpMethod.GET,
+                                                                "/api/v1/productos", "/api/v1/productos/**",
+                                                                "/api/productos", "/api/productos/**")
+                                                .hasRole("ADMINISTRADOR")
+
                                                 .requestMatchers(HttpMethod.POST,
                                                                 "/api/v1/productos", "/api/v1/productos/**",
                                                                 "/api/productos", "/api/productos/**")
@@ -170,7 +167,7 @@ public class SecurityConfig {
                                                                 "/api/productos", "/api/productos/**")
                                                 .hasRole("ADMINISTRADOR")
 
-                                                // ── 8. CATEGORÍAS ESCRITURA: solo ADMINISTRADOR
+                                                // ── 7. CATEGORÍAS ESCRITURA: solo ADMINISTRADOR
                                                 // ───────────────────────
                                                 .requestMatchers(HttpMethod.POST,
                                                                 "/api/v1/categorias", "/api/v1/categorias/**",
@@ -187,7 +184,7 @@ public class SecurityConfig {
                                                                 "/api/categorias", "/api/categorias/**")
                                                 .hasRole("ADMINISTRADOR")
 
-                                                // ── 9. GESTIÓN DE USUARIOS: solo ADMINISTRADOR ───────────────────────
+                                                // ── 8. GESTIÓN DE USUARIOS: solo ADMINISTRADOR ───────────────────────
                                                 // IMPORTANTE: estas rutas van DESPUÉS de los permitAll de /login y
                                                 // /registro
                                                 // para que las excepciones públicas ya hayan sido evaluadas primero.
@@ -196,7 +193,7 @@ public class SecurityConfig {
                                                                 "/api/usuarios", "/api/usuarios/**")
                                                 .hasRole("ADMINISTRADOR")
 
-                                                // ── 10. CUALQUIER OTRA RUTA: requiere autenticación válida
+                                                // ── 9. CUALQUIER OTRA RUTA: requiere autenticación válida
                                                 // ────────────
                                                 .anyRequest().authenticated());
 
