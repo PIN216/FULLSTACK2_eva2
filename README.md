@@ -58,3 +58,5 @@ npm run test:coverage   # cobertura: resumen en consola y reporte HTML en fronte
 - Clientes mayores de 50 años: 50 % de descuento.
 - Código `FELICES50` al registrarse: 10 % de descuento vitalicio.
 - Los descuentos de cliente no se acumulan: se aplica el mayor.
+## Swagger
+- http://localhost:9091/swagger-ui/index.html
