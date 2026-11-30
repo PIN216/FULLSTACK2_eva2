@@ -51,7 +51,7 @@ npm run test:coverage   # cobertura: resumen en consola y reporte HTML en fronte
 - Si el backend está apagado, el catálogo, las categorías, el carrito y las órdenes siguen funcionando con un respaldo en `localStorage`. **Iniciar sesión y registrarse requieren el backend.**
 
 ### Usuario administrador de prueba
-`admin@milsabores.cl` / `Admin1234`
+`admin@milsabores.cl` / `Admin123!`
 
 ## Reglas de descuento
 - Productos en oferta: se les aplica su porcentaje de descuento.
