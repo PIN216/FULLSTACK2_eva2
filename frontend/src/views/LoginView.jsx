@@ -55,9 +55,11 @@ export const LoginView = () => {
 
         <form onSubmit={handleSubmit} noValidate>
           <div className="mb-3">
-            <label className="form-label fw-semibold">Correo Electrónico</label>
+            <label htmlFor="login-correo" className="form-label fw-semibold">Correo Electrónico</label>
             <input
+              id="login-correo"
               type="email"
+              autoComplete="email"
               className="form-control"
               placeholder="ejemplo@milsabores.cl"
               value={correo}
@@ -67,9 +69,11 @@ export const LoginView = () => {
           </div>
 
           <div className="mb-3">
-            <label className="form-label fw-semibold">Contraseña</label>
+            <label htmlFor="login-password" className="form-label fw-semibold">Contraseña</label>
             <input
+              id="login-password"
               type="password"
+              autoComplete="current-password"
               className="form-control"
               placeholder="••••••••"
               value={password}
